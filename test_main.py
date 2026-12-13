@@ -15,7 +15,7 @@ def test_home():
 #     assert response.status_code == 200
 
 def test_greet():
-    response = client.get("/greet")
+    response = client.post("/greet")
     assert response.status_code == 200
 
 

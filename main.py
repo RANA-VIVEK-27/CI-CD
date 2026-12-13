@@ -21,7 +21,7 @@ def greet_user(user: UserInput):
     print(message)
     
     # Return the greeting as a JSON response
-    return {"message": message}/
+    return {"message": message}
 
 # @app.get("/hello")
 # def hello():
