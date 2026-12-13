@@ -1,11 +1,10 @@
 
-name: Mini Status API CI
+name: Mini Status API CI/CD
 
 on:
   push:
     branches:
       - main
-
   pull_request:
     branches:
       - main
@@ -16,24 +15,56 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Get source code
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # Step 2: Install Python
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      # Step 3: Install dependencies
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      # Step 4: Run automated tests
       - name: Run tests
         run: pytest -v
 
-      # Step 5: Build Docker image
       - name: Build Docker image
         run: docker build -t mini-status-api .
+
+  deploy:
+    name: Deploy to Contabo VPS
+    needs: test
+    runs-on: ubuntu-latest
+
+    # Deploy only after a push to main, not for pull requests.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Setup SSH
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
+
+      - name: Deploy application
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          ssh -i ~/.ssh/deploy_key "$VPS_USER@$VPS_HOST" '
+            set -e
+            cd /var/www/CI-CD
+            git pull origin main
+            docker build -t mini-status-api .
+            docker rm -f status-api || true
+            docker run -d \
+              --name status-api \
+              --restart unless-stopped \
+              -p 8000:8000 \
+              mini-status-api
+          '

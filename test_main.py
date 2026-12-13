@@ -9,9 +9,13 @@ def test_home():
     assert response.status_code == 200
     assert response.json()["message"] == "Welcome to Mini Status API!"
 
-def test_hello():
-    response = client.post("/hello")
+def test_greet():
+    response = client.post("/greet")
     assert response.status_code == 200
+
+# def test_hello():
+#     response = client.get("/hello")
+#     assert response.status_code == 200
 
 def test_health():
     response = client.get("/health")

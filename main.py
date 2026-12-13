@@ -1,5 +1,6 @@
 
 from fastapi import FastAPI
+from pydantic import BaseModel
 
 app = FastAPI(title="Mini Status API")
 
@@ -9,7 +10,20 @@ def home():
         "message": "Welcome to Mini Status API!"
     }
 
-@app.post("/hello")
+# class UserInput(BaseModel):
+#     name: str
+
+# @app.post("/greet")
+# def greet_user(user: UserInput):
+#     message = f"Hello, {user.name}!"
+    
+#     # Print to the server console/terminal
+#     print(message)
+    
+#     # Return the greeting as a JSON response
+#     return {"message": message}/
+
+@app.get("/hello")
 def hello():
     return {
         "message": "Hello Team!"
