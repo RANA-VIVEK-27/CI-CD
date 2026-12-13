@@ -9,7 +9,7 @@ def home():
         "message": "Welcome to Mini Status API!"
     }
 
-@app.get("/hello")
+@app.post("/hello")
 def hello():
     return {
         "message": "Hello Team!"
