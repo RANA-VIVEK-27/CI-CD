@@ -10,8 +10,8 @@ def home():
         "message": "Welcome to Mini Status API!"
     }
 
-class UserInput(BaseModel):
-    name: str
+# class UserInput(BaseModel):
+#     name: str
 
 # @app.post("/greet")
 # def greet_user(user: UserInput):

@@ -14,10 +14,10 @@ def test_hello():
     response = client.get("/hello")
     assert response.status_code == 200
 
-def test_greet():
-    response = client.post("/greet", json={"name": "Vivek"})
-    assert response.status_code == 200
-    assert response.json()["message"] == "Hello, Vivek!"
+# def test_greet():
+#     response = client.post("/greet", json={"name": "Vivek"})
+#     assert response.status_code == 200
+#     assert response.json()["message"] == "Hello, Vivek!"
 
 
 def test_health():
