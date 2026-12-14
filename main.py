@@ -13,21 +13,21 @@ def home():
 class UserInput(BaseModel):
     name: str
 
-@app.post("/greet")
-def greet_user(user: UserInput):
-    message = f"Hello, {user.name}!"
+# @app.post("/greet")
+# def greet_user(user: UserInput):
+#     message = f"Hello, {user.name}!"
     
-    # Print to the server console/terminal
-    print(message)
+#     # Print to the server console/terminal
+#     print(message)
     
-    # Return the greeting as a JSON response
-    return {"message": message}
+#     # Return the greeting as a JSON response
+#     return {"message": message}
 
-# @app.get("/hello")
-# def hello():
-#     return {
-#         "message": "Hello Team!"
-#     }
+@app.get("/hello")
+def hello():
+    return {
+        "message": "Hello Team!"
+    }
 
 @app.get("/health")
 def health():
